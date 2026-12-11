@@ -1,0 +1,17 @@
+# Python Sanal Ortam ve Önbellek
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Büyük Model Ağırlıkları (Colab / Drive üzerinden yönetilecek)
+models/*.pth
+models/*.pt
+*.onnx
+
+# Ortam Değişkenleri ve Sistem Dosyaları
+.env
+.DS_Store
+Thumbs.db
+.vscode/

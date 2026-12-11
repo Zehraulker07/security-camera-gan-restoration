@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAN Güvenlik Kamerası Restorasyonu & YOLOv8m Analizi</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="topbar">
+      <div>
+        <h1>Güvenlik Kamerası Görüntü Restorasyonu</h1>
+        <p class="subtitle">12-ResBlock PixelShuffle GAN Süper Çözünürlük & YOLOv8m Nesne Tespiti</p>
+      </div>
+      <span id="modeBadge" class="badge badge-mock">Sistem Hazır</span>
+    </header>
+
+    <main class="main-grid">
+      <!-- Sol Panel: Yükleme ve Kontroller -->
+      <section class="panel control-panel">
+        <h2>1. Görüntü Yükle</h2>
+        <div id="dropZone" class="drop-zone">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <div class="drop-icon">📷</div>
+          <p>Bozuk / düşük çözünürlüklü kareyi sürükleyin</p>
+          <span>veya dosya seçmek için tıklayın (JPG, PNG)</span>
+        </div>
+
+        <button id="processBtn" class="btn-primary" disabled>
+          Görüntüyü Onar ve Analiz Et
+        </button>
+
+        <div class="toggle-card">
+          <label class="switch-row" for="yoloToggle">
+            <span>YOLOv8m Tespit Kutularını Göster</span>
+            <input type="checkbox" id="yoloToggle" checked />
+          </label>
+          <p class="hint">Onarım öncesi ve sonrası yüz / plaka tespit farkını görsel üzerinde gösterir.</p>
+        </div>
+
+        <!-- Metrik Özeti -->
+        <div id="metricsBox" class="metrics-box hidden">
+          <h2>2. Analiz Metrikleri</h2>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <span class="stat-label">Girdi → Çıktı (2x)</span>
+              <strong id="resStat">-</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">İşlem Süresi</span>
+              <strong id="timeStat">-</strong>
+            </div>
+          </div>
+
+          <div class="detection-compare">
+            <div class="det-col">
+              <h3>Bozuk Görüntü (LR)</h3>
+              <ul id="lrDetList"></ul>
+            </div>
+            <div class="det-col highlight">
+              <h3>GAN Onarılmış (SR)</h3>
+              <ul id="srDetList"></ul>
+            </div>
+          </div>
+
+          <a id="downloadBtn" class="btn-secondary" download="onarilmis_goruntu.png">
+            Onarılmış Görseli İndir (PNG)
+          </a>
+        </div>
+      </section>
+
+      <!-- Sağ Panel: Etkileşimli Öncesi / Sonrası Karşılaştırma -->
+      <section class="panel viewer-panel">
+        <div class="viewer-header">
+          <h2>Görsel Karşılaştırma</h2>
+          <div class="legend">
+            <span class="tag tag-before">Sol: Bozuk (LR)</span>
+            <span class="tag tag-after">Sağ: GAN Onarılmış (SR)</span>
+          </div>
+        </div>
+
+        <div id="placeholderState" class="placeholder-state">
+          <p>Karşılaştırma ekranını başlatmak için sol panelden bir güvenlik kamerası görüntüsü yükleyin.</p>
+        </div>
+
+        <div id="loaderState" class="placeholder-state hidden">
+          <div class="spinner"></div>
+          <p>GAN restorasyonu ve YOLOv8m nesne tespiti çalıştırılıyor...</p>
+        </div>
+
+        <div id="comparisonWrapper" class="comparison-wrapper hidden">
+          <div id="comparisonContainer" class="comparison-container" style="--pos: 50%;">
+            <img id="imgAfter" alt="GAN Onarılmış Görüntü" />
+            <img id="imgBefore" class="img-before" alt="Bozuk Girdi Görüntüsü" />
+            <div id="sliderLine" class="slider-line">
+              <div class="slider-handle">↔</div>
+            </div>
+          </div>
+          <input type="range" id="sliderRange" min="0" max="100" value="50" class="slider-range" />
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
