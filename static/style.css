@@ -382,3 +382,40 @@ body {
 .hidden {
   display: none !important;
 }
+
+.det-summary {
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 4px;
+}
+
+.det-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.det-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-right: 4px;
+}
+
+.det-tag-yuz {
+  background: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+}
+
+.det-tag-plaka {
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+}
+
+.det-tag-coco {
+  background: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+}

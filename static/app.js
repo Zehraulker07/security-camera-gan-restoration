@@ -68,9 +68,35 @@ function renderDetections(listEl, items) {
     listEl.innerHTML = `<li style="color:#94a3b8;">Tespit yok</li>`;
     return;
   }
+
+  const countLi = document.createElement("li");
+  countLi.className = "det-summary";
+  countLi.textContent = `Toplam: ${items.length} nesne`;
+  listEl.appendChild(countLi);
+
   items.forEach((d) => {
     const li = document.createElement("li");
-    li.textContent = `${d.sinif.toUpperCase()} — %${d.guven}`;
+    li.className = "det-item";
+
+    const left = document.createElement("span");
+    const tag = document.createElement("span");
+    tag.className =
+      "det-tag " +
+      (d.sinif === "yuz"
+        ? "det-tag-yuz"
+        : d.sinif === "plaka"
+        ? "det-tag-plaka"
+        : "det-tag-coco");
+    tag.textContent = d.kaynak === "ozel" ? "ÖZEL" : "COCO";
+
+    left.appendChild(tag);
+    left.appendChild(document.createTextNode(" " + d.sinif));
+
+    const conf = document.createElement("strong");
+    conf.textContent = `%${d.guven}`;
+
+    li.appendChild(left);
+    li.appendChild(conf);
     listEl.appendChild(li);
   });
 }
@@ -98,8 +124,15 @@ processBtn.addEventListener("click", async () => {
     // Mod rozetini güncelle
     const badge = document.getElementById("modeBadge");
     if (data.mode === "production") {
-      badge.textContent = "Canlı Model Aktif (GAN + YOLOv8m)";
+      badge.textContent = "Canlı: GAN + COCO + Yüz/Plaka";
       badge.className = "badge badge-prod";
+    } else if (data.mode === "partial") {
+      const aktif = [];
+      if (data.status?.gan) aktif.push("GAN");
+      if (data.status?.coco) aktif.push("COCO");
+      if (data.status?.custom_yolo) aktif.push("Yüz/Plaka");
+      badge.textContent = `Kısmi Mod (${aktif.join(" + ")})`;
+      badge.className = "badge badge-mock";
     } else {
       badge.textContent = "Test Modu (Ağırlıklar Bekleniyor)";
       badge.className = "badge badge-mock";
